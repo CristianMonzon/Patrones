@@ -9,25 +9,22 @@ Console.WriteLine();
 
 var builder = new MensajeBuilder(); 
 var director = new MensajeDirector();
-MensajeCompleto mensajeA = director.ConstruirMensajeUsuarioA(builder);
-Console.WriteLine(mensajeA.ToString());
+MensajeCompleto usuarioA = director.ConstruirUsuarioA(builder);
+Console.WriteLine(usuarioA.ToString());
+Console.WriteLine();
+
+MensajeCompleto usuarioB = director.ConstruirUsuarioB(builder);
+Console.WriteLine(usuarioB.ToString());
+Console.WriteLine();
+
+MensajeCompleto administrador = director.ConstruirAdministrador(builder);
+Console.WriteLine(administrador.ToString());
 Console.WriteLine();
 
 var explicacion = new ExplicacionBuilderMensaje();
 Console.WriteLine(explicacion.GetMessage());
-
+Console.WriteLine(explicacion.GetImpovement());
+Console.WriteLine();
 Console.WriteLine("Fin del patrón Builder.");
 
-public class MensajeDirector
-{
-    public MensajeCompleto ConstruirMensajeUsuarioA(IMensajeBuilder builder)
-    {
-        IMensajeBuilder mensajeBuilder = new MensajeBuilder();
-        mensajeBuilder.ConBienvenida("Bienvenido usuario tipo A");
-        mensajeBuilder.ConDespedida("Adiós usuario tipo A");
-        mensajeBuilder.ConNotas("Notas usuario tipo A");
-        mensajeBuilder.ConError("Error para usuario tipo A");
-        return mensajeBuilder.Build();
-    }
-}
 

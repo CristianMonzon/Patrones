@@ -1,4 +1,9 @@
 ﻿using Builder;
+
+/// <summary>
+/// Builder concreto responsable de construir instancias de MensajeCompleto.
+/// Encapsula el proceso de construcción y conoce cómo componer un objeto MensajeCompleto a partir de sus diferentes partes.
+/// </summary>
 public class MensajeBuilder : IMensajeBuilder
 {
     private readonly MensajeCompleto _mensaje;
