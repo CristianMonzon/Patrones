@@ -1,7 +1,8 @@
 ﻿using Factory;
 
-public class ExplicacionFactoryMethod : UsuarioBase
+public class ExplicacionFactoryMethod
 {
+
     public readonly IMensajeDeBienvenida mensajeDeBienvenida;
 
     public ExplicacionFactoryMethod()
@@ -9,7 +10,7 @@ public class ExplicacionFactoryMethod : UsuarioBase
         mensajeDeBienvenida = new ExplicacionFactoryMethodMensaje();
     }
 
-    public override IMensajeDeBienvenida CrearMensaje()
+    public IMensajeDeBienvenida CrearMensaje()
     {
         return mensajeDeBienvenida;
     }
@@ -21,10 +22,14 @@ public class ExplicacionFactoryMethodMensaje : IMensajeDeBienvenida
     {
         return
             "Este ejemplo implementa Factory Method porque:\n" +
-            "- La clase base UsuarioBase define un método abstracto CrearMensaje().\n" +
-            "- Las subclases (UsuarioA, UsuarioB, UsuarioC) deciden qué mensaje concreto crear.\n" +
-            "- El código cliente no conoce las clases concretas de los mensajes.\n" +
-            "- Se cumple el principio de inversión de dependencias y OCP.\n" +
-            "- Puedes crear nuevas clases que hereden de UsuarioBase (por ejemplo, UsuarioD) y nuevos mensajes (como ExplicacionMensajeUsuarioBase) sin modificar el código existente.\n";
+            "- UsuarioBase define métodos fábrica para crear productos.\n" +
+            "- CrearMensaje() crea objetos IMensajeDeBienvenida.\n" +
+            "- CrearPermiso() crea objetos IPermiso.\n" +
+            "- Cada subclase (Administrador, Cliente e Invitado) decide qué productos concretos crear.\n" +
+            "- El cliente trabaja contra las abstracciones IMensajeDeBienvenida e IPermiso.\n" +
+            "- El cliente no necesita conocer las implementaciones concretas.\n" +
+            "- El sistema cumple el principio Open/Closed (OCP).\n" +
+            "- Es posible añadir nuevos tipos de usuario y nuevos productos sin modificar el código existente.\n" +
+            "- Se desacopla la creación de objetos de su utilización.\n";
     }
 }

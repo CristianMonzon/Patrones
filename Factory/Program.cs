@@ -1,23 +1,26 @@
 ﻿// See https://aka.ms/new-console-template for more information
 using Factory;
 
-Console.WriteLine("Factory Method → Quiero que las subclases decidan qué objeto crear.");
+Console.WriteLine("Factory Method → La clase abastracta base UsuarioBase delega en las subclases la creación de objetos.");
 
 {
-    var usuarioA = new UsuarioA();
-    IMensajeDeBienvenida mensajeDeBienvenida = usuarioA.CrearMensaje();
-    Console.WriteLine(mensajeDeBienvenida.GetMessage());
+    var administrador = new Administrador();
+    administrador.CrearMensaje();
+    Console.WriteLine($"Saludo {administrador.MostrarBienvenida()}");
+    Console.WriteLine($"Permiso {administrador.MostrarPemiso()}");
 }
 {
-    var usuarioB = new UsuarioB();
-    IMensajeDeBienvenida mensajeDeBienvenida = usuarioB.CrearMensaje();
-    Console.WriteLine(mensajeDeBienvenida.GetMessage());
+    var cliente = new Cliente();
+    cliente.CrearMensaje();
+    Console.WriteLine($"Saludo {cliente.MostrarBienvenida()}");
+    Console.WriteLine($"Permiso {cliente.MostrarPemiso()}");
 }
 
 {
-    var usuarioC = new UsuarioC();
-    IMensajeDeBienvenida mensajeDeBienvenida = usuarioC.CrearMensaje();
-    Console.WriteLine(mensajeDeBienvenida);     //No recomendable pero valido dado mensajeDeBienvenida que sobrrescribe ToString();
+    var invitado = new Invitado();
+    invitado.CrearMensaje();
+    Console.WriteLine($"Saludo: {invitado.CrearMensaje()}");
+    Console.WriteLine($"Permiso {invitado.MostrarPemiso()}");
 }
 
 Console.WriteLine();

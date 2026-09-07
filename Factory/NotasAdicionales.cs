@@ -1,5 +1,6 @@
 ﻿using Factory;
-public class NotasAdicionales : UsuarioBase
+using System.Security;
+public class NotasAdicionales 
 {
     public readonly IMensajeDeBienvenida mensajeDeBienvenida;
 
@@ -8,7 +9,7 @@ public class NotasAdicionales : UsuarioBase
         mensajeDeBienvenida = new NotasAdicionalesMensaje();
     }
 
-    public override IMensajeDeBienvenida CrearMensaje()
+    public IMensajeDeBienvenida CrearMensaje()
     {
         return mensajeDeBienvenida;
     }
